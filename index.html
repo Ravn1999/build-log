@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnus Ravn — Build Log</title>
+<meta name="description" content="Things Magnus Ravn has built with Claude, SQL and statistics: at work, at university, and on his own time.">
+<style>
+  :root{
+    --bg:#0e1116;
+    --panel:#161b23;
+    --line:#2a323e;
+    --text:#e7ecf3;
+    --soft:#cdd7e4;
+    --muted:#9aa7b8;
+    --accent:#5eb0ff;
+    --accent-soft:rgba(94,176,255,.12);
+    --tag:#222b36;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+
+  header{padding:64px 0 32px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}
+  h1{font-size:38px;line-height:1.15;margin:0 0 14px;font-weight:650;letter-spacing:-.02em}
+  .lede{font-size:17.5px;color:var(--muted);margin:0 0 20px;max-width:62ch}
+  .lede strong{color:var(--text);font-weight:600}
+  .contact{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin:0;padding:0;list-style:none}
+  .contact a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .contact a:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* ---- confident-with strip ---- */
+  .strip{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:20px 22px;margin:34px 0 8px;
+  }
+  .strip h2{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:600}
+  .rows{display:grid;gap:12px}
+  @media(min-width:700px){.rows{grid-template-columns:1fr 1fr}}
+  .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .row b{font-size:12.5px;color:var(--accent);font-weight:600;min-width:112px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{
+    font-size:12.5px;color:var(--soft);background:var(--tag);
+    border:1px solid var(--line);padding:3px 10px;border-radius:6px;
+  }
+
+  /* ---- tabs ---- */
+  .tabs{display:flex;gap:6px;margin:44px 0 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tabs button{
+    appearance:none;background:none;border:0;border-bottom:2px solid transparent;
+    color:var(--muted);font:inherit;font-size:15px;font-weight:550;
+    padding:10px 14px;cursor:pointer;margin-bottom:-1px;
+  }
+  .tabs button:hover{color:var(--text)}
+  .tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+
+  .panel-note{font-size:14px;color:var(--muted);margin:24px 0 22px;max-width:70ch}
+
+  .grid{display:grid;gap:16px}
+  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:20px 20px 16px;display:flex;flex-direction:column;
+  }
+  .card h3{font-size:16.5px;margin:0 0 10px;font-weight:620;letter-spacing:-.01em}
+  .card p{margin:0 0 14px;font-size:14.5px;color:var(--soft)}
+  .card p.built{color:var(--muted);font-size:13.5px}
+  .card p.built b{color:var(--soft);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .tags span{
+    font-size:11.5px;color:var(--muted);background:var(--tag);
+    border:1px solid var(--line);padding:3px 9px;border-radius:6px;letter-spacing:.02em;
+  }
+
+  .callout{
+    background:var(--accent-soft);border:1px solid rgba(94,176,255,.28);
+    border-radius:12px;padding:18px 20px;margin:20px 0 0;
+  }
+  .callout p{margin:0;font-size:14.5px;color:#d5e4f5}
+
+  footer{
+    margin-top:56px;padding:26px 0 52px;border-top:1px solid var(--line);
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--accent);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Build log</p>
+    <h1>Magnus Ravn</h1>
+    <p class="lede">
+      I build things with LLMs, SQL and statistics. Some of it is production work in my current
+      student role, some of it is examined project work from my <strong>Mathematics-Economics</strong>
+      degree at Aalborg University, and some of it is me solving my own problems on a weekend.
+    </p>
+    <ul class="contact">
+      <li>Aalborg, Denmark</li>
+      <li><a href="mailto:magnus_ravn@hotmail.com">magnus_ravn@hotmail.com</a></li>
+      <li><a href="tel:+4593933736">+45 93 93 37 36</a></li>
+    </ul>
+
+    <div class="strip">
+      <h2>What I'm confident with</h2>
+      <div class="rows">
+        <div class="row"><b>AI</b><div class="chips">
+          <span>Prompting</span><span>Claude</span><span>Skills &amp; agents</span><span>Evals</span><span>Process automation</span>
+        </div></div>
+        <div class="row"><b>Data</b><div class="chips">
+          <span>SQL</span><span>Databricks</span><span>Dashboarding</span><span>Data quality</span>
+        </div></div>
+        <div class="row"><b>Method</b><div class="chips">
+          <span>Regression</span><span>Poisson models</span><span>Optimisation</span><span>Data validation</span>
+        </div></div>
+        <div class="row"><b>Also</b><div class="chips">
+          <span>Python</span><span>R</span><span>Git / GitHub</span><span>Danish &amp; English</span>
+        </div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-work" aria-controls="p-work" aria-selected="true">At work</button>
+    <button role="tab" id="tab-uni" aria-controls="p-uni" aria-selected="false">At university</button>
+    <button role="tab" id="tab-own" aria-controls="p-own" aria-selected="false">On my own time</button>
+  </div>
+
+  <!-- ============ WORK ============ -->
+  <section id="p-work" role="tabpanel" aria-labelledby="tab-work">
+    <p class="panel-note">
+      Student role in revenue and billing since October 2025. Described at capability level:
+      employer, figures and internal logic are deliberately left out.
+    </p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Reminder workflow, automated with Claude</h3>
+        <p>
+          A recurring billing reminder process used to be worked through by hand, record by record.
+          I rebuilt it as a prompt driven workflow that pulls the data, applies the rules and drafts
+          the output, so a person reviews instead of assembles.
+        </p>
+        <p class="built"><b>Built with:</b> structured prompts with explicit rule sets and output
+          schemas, iterated against real cases until the edge cases stopped leaking through.</p>
+        <div class="tags"><span>Claude</span><span>Prompting</span><span>Process automation</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Self-running agent: returned hardware detection</h3>
+        <p>
+          Hardware sometimes comes back after it has already been shipped on to a new customer.
+          This agent recognises the pattern, reports it into Slack on its own and clears items from
+          the list once they are resolved, so nobody has to run or maintain a list by hand.
+        </p>
+        <p class="built"><b>Built with:</b> a packaged Claude skill with its own instructions and
+          reference logic, so the behaviour is versioned and repeatable. Validated against a fixed
+          set of known cases before rollout, then taught to the rest of the team.</p>
+        <div class="tags"><span>Claude agents</span><span>Slack</span><span>Evals</span><span>Anomaly detection</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Databricks dashboards for data cleanup</h3>
+        <p>
+          Terminated and cancelled units were not represented correctly, so the revenue picture was
+          not either. I built dashboards that made the discrepancies visible, and the cleanup that
+          followed corrected what the business was reading from.
+        </p>
+        <p class="built"><b>Built with:</b> SQL against unit and contract data in Databricks,
+          surfaced so colleagues could act without asking me to re-run anything.</p>
+        <div class="tags"><span>Databricks</span><span>SQL</span><span>Data quality</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Customer terms dashboard</h3>
+        <p>
+          Special contractual terms lived scattered across sources, which made them easy to miss.
+          I consolidated them into one dashboard and streamlined the data so the same terms are
+          represented the same way across customers.
+        </p>
+        <p class="built"><b>Built with:</b> SQL modelling in Databricks, with the source data
+          normalised before it reaches the dashboard layer.</p>
+        <div class="tags"><span>Databricks</span><span>SQL</span><span>Data modelling</span></div>
+      </article>
+
+      <article class="card">
+        <h3>ARR data validation</h3>
+        <p>
+          Validating the data that the ARR calculation rests on, so the reported number is something
+          checked rather than assumed.
+        </p>
+        <p class="built"><b>Built with:</b> reconciliation logic that flags where sources disagree
+          instead of silently picking one.</p>
+        <div class="tags"><span>SQL</span><span>Reconciliation</span><span>Revenue data</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ UNIVERSITY ============ -->
+  <section id="p-uni" role="tabpanel" aria-labelledby="tab-uni" hidden>
+    <p class="panel-note">
+      BSc Mathematics-Economics, Aalborg University, completed June 2026. AAU is project based, so
+      these are examined pieces of work. In two cases I took the project further on my own
+      afterwards.
+    </p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Poisson regression for football goals, and the SQL betting model it became</h3>
+        <p>
+          The project modelled goals scored as a count process, fitted a Poisson regression on real
+          match data and evaluated it out of sample. Afterwards I took the same idea out of the
+          report and into something that runs: match data in, probabilities out, compared against
+          bookmaker odds to find where the two disagree.
+        </p>
+        <p class="built"><b>Built with:</b> R for the modelling, then a layered SQL pipeline for the
+          working version: cleaning, feature construction, probability scoring, each stage
+          inspectable on its own. 15 ECTS, grade 10.</p>
+        <div class="tags"><span>Poisson regression</span><span>SQL</span><span>Backtesting</span><span>R</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Portfolio theory and CAPM, and the SQL portfolio calculator it became</h3>
+        <p>
+          The project covered portfolio theory and the Capital Asset Pricing Model. I then built a
+          calculator on top of it that constructs portfolios from price data and computes their risk
+          and return characteristics.
+        </p>
+        <p class="built"><b>Built with:</b> SQL from end to end, deliberately, to see how far set
+          based logic carries a quantitative problem before reaching for Python. 15 ECTS.</p>
+        <div class="tags"><span>SQL</span><span>Portfolio theory</span><span>CAPM</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Discrete optimisation of a gas storage unit</h3>
+        <p>
+          Formulated the operation of a gas storage facility as a discrete optimisation problem,
+          when to inject and when to withdraw, and solved it under real operational constraints.
+        </p>
+        <p class="built"><b>What it taught me:</b> writing the constraints down honestly is harder
+          than solving the model. 10 ECTS, grade 10.</p>
+        <div class="tags"><span>Discrete optimisation</span><span>Constraint modelling</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ OWN TIME ============ -->
+  <section id="p-own" role="tabpanel" aria-labelledby="tab-own" hidden>
+    <p class="panel-note">
+      The reason I'm comfortable building with AI is that I reach for it outside work too, on
+      problems nobody asked me to solve. Two I actually use.
+    </p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Norway road trip guide</h3>
+        <p>
+          An interactive guide for a trip through Norway: route, stops, what to see and when, as a
+          single self contained page I could open on my phone in places with no signal. It worked.
+          We navigated the trip by it.
+        </p>
+        <p class="built"><b>Why it's here:</b> it is the whole loop in miniature. Decide what
+          information matters, get an LLM to produce it in a usable structure, ship it as something
+          that has to work in the real world rather than in a demo.</p>
+        <div class="tags"><span>Claude</span><span>HTML artifact</span><span>Offline first</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Personal Hyrox training programme</h3>
+        <p>
+          A week by week Hyrox preparation programme built around my own starting point, my
+          schedule and the stations I'm weakest at, rather than a generic plan I would have
+          abandoned in week three.
+        </p>
+        <p class="built"><b>Why it's here:</b> getting genuinely useful output meant giving the
+          model a real constraint set and then adjusting it as the weeks showed what was wrong.</p>
+        <div class="tags"><span>Claude</span><span>Structured generation</span><span>Iteration</span></div>
+      </article>
+    </div>
+
+    <div class="callout">
+      <p>
+        I use Git and GitHub as the place work lives and gets shared. During my degree it was how my
+        study group pulled visualisations and code straight from the repo instead of passing files
+        around.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    Built as a single HTML file. No dependencies, no tracking. &middot;
+    <a href="mailto:magnus_ravn@hotmail.com">magnus_ravn@hotmail.com</a>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function show(tab) {
+      tabs.forEach(function (t) {
+        var selected = t === tab;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+      });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t); });
+      t.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(t);
+        if (e.key === 'ArrowRight') { tabs[(i + 1) % tabs.length].focus(); tabs[(i + 1) % tabs.length].click(); }
+        if (e.key === 'ArrowLeft') { tabs[(i - 1 + tabs.length) % tabs.length].focus(); tabs[(i - 1 + tabs.length) % tabs.length].click(); }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
